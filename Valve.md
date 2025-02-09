@@ -4,3 +4,5 @@ While `PassThrough` allows [writing](https://nodejs.org/docs/latest/api/stream.h
 
 * the first time the original `write` returns `false` (i. e. overflow occurs), the `Valve` instance emits the extra `'clog'` event;
 * once `'clog'`ged, the `Valve` instance refuses to `write` any more (throws errors) until [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed.
+
+The `.write ()` availability is exposed by the `isOpen` property: initially `true`, but `false` from each `'clog'` to the next `'drain'`.
