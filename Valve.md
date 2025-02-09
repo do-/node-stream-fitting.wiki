@@ -18,7 +18,9 @@ const destination = new Valve ({
 })
 
 const source = // some Readable
+
 destination.on ('clog', () => source.pause ())
+
 if (destination.isOpen) source.pipe (destination)
 ```
 
