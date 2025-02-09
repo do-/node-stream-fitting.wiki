@@ -24,4 +24,4 @@ mixedSource.pipe (sorter)
 
 What `Fitting` + `Valve` do that standard `Writable` + `PassThrough` don't is controlling the back pressure.
 
-Each time `classifiedProxy.write` or `generalProxy.write` returns `false`, the `mixedSource` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams 
+Each time `classifiedProxy.write` or `generalProxy.write` returns `false`, the `mixedSource` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams accessible via arbitrary `write ()` calls.
