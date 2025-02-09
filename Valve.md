@@ -11,9 +11,15 @@ Otherwise, it's the same standard `PassThrough`.
 
 ```js
 const {Valve} = require ('stream-fitting')
-const v = new Valve ({
+const destination = new Valve ({
   objectMode: true,
 //  highWaterMark: 10,
 // ...any other PassThrough options
 })
+
+const source = // some Readable
+destination.on ('clog', () => source.pause ())
+source.pipe (destination)
 ```
+
+The above example just illustrates the API and doesn't have any practical sense: the standard `.pipe ()` solves the back pressure problem tranparently.
