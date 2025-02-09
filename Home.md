@@ -1,4 +1,4 @@
-`stream-fitting` is an npm module for branching stream pipelines: connecting one source to many destinations. It features two classes:
+`stream-fitting` is an npm module for branching stream pipelines: connecting one source to many destinations, while keeping the memory footprint limited. It features two classes:
 
 * [`Valve`](https://github.com/do-/node-stream-fitting/wiki/Valve) extending [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) with an extra `'clog'` event and `isOpen` property;
 * [`Fitting`](https://github.com/do-/node-stream-fitting/wiki/Fitting) extending [`Readable`](https://nodejs.org/docs/latest/api/stream.html#class-streamreadable) with `addBranch` method for registering `Valve`s as output destinations.
