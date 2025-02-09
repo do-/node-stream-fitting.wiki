@@ -1,4 +1,4 @@
-`Valve` is a slightly strengthened version of the standard [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) proxy stream.
+`Valve` is a slightly strengthened extension to the standard [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) proxy stream.
 
 While `PassThrough` allows [writing](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) data at any rate whether the [`writableHighWaterMark`](https://nodejs.org/docs/latest/api/stream.html#writablewritablehighwatermark) is still kept above or completely overflown, `Valve` offers the [`write`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with slightly altered semantics:
 
@@ -6,3 +6,14 @@ While `PassThrough` allows [writing](https://nodejs.org/docs/latest/api/stream.h
 * once `'clog'`ged, the `Valve` instance refuses to `write` any more (throws errors) until [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed.
 
 The `.write ()` availability is exposed by the `isOpen` property: initially `true`, but `false` from each `'clog'` to the next `'drain'`.
+
+Otherwise, it's the same standard `PassThrough`.
+
+```js
+const {Valve} = require ('stream-fitting')
+const v = new Valve ({
+  objectMode: true,
+//  highWaterMark: 10,
+// ...any other PassThrough options
+})
+```
