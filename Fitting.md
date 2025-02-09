@@ -21,3 +21,5 @@ const sorter = new Fitting ({objectMode: true,
 
 mixedSource.pipe (sorter)
 ```
+
+What `Fitting` + `Valve` do that standard `Writable` + `PassThrough` don't is controlling the back pressure: each time `classifiedProxy.write` or `generalProxy.write` returns `false`, the `mixedSource` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed.
