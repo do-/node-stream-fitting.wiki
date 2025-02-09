@@ -2,7 +2,7 @@
 
 The sole added method here is `addBranch (writable)`: accepting a [Valve](https://github.com/do-/node-stream-fitting/wiki/Valve) instance (or some other [Writable](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with extra `'clog'` event and `isOpen` property) to set up necessary event handlers and return `this` instance (for chaining).
 
-In the following example, a `Fitting` is built to sort mixed incoming data by two ou
+In the following example, a `Fitting` is built to sort mixed incoming data by two outgoing streams: one for classified messages, another for the rest.
 
 ```js
 const mixedSource = /* some Readable */
