@@ -19,7 +19,7 @@ const destination = new Valve ({
 
 const source = // some Readable
 destination.on ('clog', () => source.pause ())
-source.pipe (destination)
+if (destination.isOpen) source.pipe (destination)
 ```
 
-The above example just illustrates the API and doesn't have any practical sense: the standard `.pipe ()` solves the back pressure problem transparently.
+The above example just illustrates the API and doesn't have any practical sense: the standard `.pipe ()` solves the back pressure problem transparently, behind the scenes.
