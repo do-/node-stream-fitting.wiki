@@ -4,6 +4,7 @@ The sole added method here is `addBranch (writable)`: accepting a [Valve](https:
 
 ```js
 const mixedSource = /* some Readable */
+
 const incomingProxy = new Valve ({objectMode: true}).pipe (/* destination for incoming messages */)
 const outgoingProxy = new Valve ({objectMode: true}).pipe (/* destination for outgoing messages */)
 
