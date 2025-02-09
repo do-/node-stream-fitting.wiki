@@ -4,17 +4,17 @@ The sole added method here is `addBranch (writable)`: accepting a [Valve](https:
 
 ```js
 const mixedSource = /* some Readable */
-const incomingPx = new Valve ({objectMode: true}).pipe (/* destination for incoming messages */)
-const outgoingPx = new Valve ({objectMode: true}).pipe (/* destination for outgoing messages */)
+const incomingProxy = new Valve ({objectMode: true}).pipe (/* destination for incoming messages */)
+const outgoingProxy = new Valve ({objectMode: true}).pipe (/* destination for outgoing messages */)
 
 const sorter = new Fitting ({objectMode: true,
   write (o, _, callback) {
-    (o.isIncoming ? incomingPx : outgoingPx).write (o)
+    (o.isIncoming ? incomingProxy : outgoingProxy).write (o)
     callback ()
   }
 })
-.addBranch (incomingPx)
-.addBranch (outgoingPx)
+.addBranch (incomingProxy)
+.addBranch (outgoingProxy)
 
 mixedSource.pipe (sorter)
 ```
