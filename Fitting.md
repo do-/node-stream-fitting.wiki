@@ -2,20 +2,22 @@
 
 The sole added method here is `addBranch (writable)`: accepting a [Valve](https://github.com/do-/node-stream-fitting/wiki/Valve) instance (or some other [Writable](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with extra `'clog'` event and `isOpen` property) to set up necessary event handlers and return `this` instance (for chaining).
 
+In the following example, a `Fitting` is built to sort mixed incoming data by two ou
+
 ```js
 const mixedSource = /* some Readable */
 
-const incomingProxy = new Valve ({objectMode: true}).pipe (/* destination for incoming messages */)
-const outgoingProxy = new Valve ({objectMode: true}).pipe (/* destination for outgoing messages */)
+const classifiedProxy = new Valve ({objectMode: true}).pipe (/* destination for classified messages */)
+const generalProxy = new Valve ({objectMode: true}).pipe (/* destination for non-classified messages */)
 
 const sorter = new Fitting ({objectMode: true,
   write (o, _, callback) {
-    (o.isIncoming ? incomingProxy : outgoingProxy).write (o)
+    (o.isClassified ? classifiedProxy : generalProxy).write (o)
     callback ()
   }
 })
-.addBranch (incomingProxy)
-.addBranch (outgoingProxy)
+.addBranch (classifiedProxy)
+.addBranch (generalProxy)
 
 mixedSource.pipe (sorter)
 ```
