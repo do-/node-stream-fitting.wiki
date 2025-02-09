@@ -1,3 +1,3 @@
 `Fitting` is an extension to the standard [Readable](https://nodejs.org/docs/latest/api/stream.html#class-streamreadable) stream designed to build [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) like proxies splitting incoming data by multiple destinations. 
 
-It's presumed to be used together with the [Valve](https://github.com/do-/node-stream-fitting/wiki/Valve) companion class, but doesn't depend on it and allows any [Writable](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with extra `'clog'` event and `isOpen` property.
+The sole added method here is `addBranch (writable)`: accepting a [Valve](https://github.com/do-/node-stream-fitting/wiki/Valve) instance (or some other [Writable](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with extra `'clog'` event and `isOpen` property) to set up necessary event handlers and return `this` instance (for chaining).
