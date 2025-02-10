@@ -6,23 +6,24 @@
 In the following example, a `Fitting` is built to sort mixed incoming data by two outgoing streams: one for classified messages, another for the rest.
 
 ```js
-const mixedSource = /* some Readable */
+const {Fitting} = require ('stream-fitting')
 
-const classifiedProxy = new Valve ({objectMode: true}).pipe (/* destination for classified messages */)
-const generalProxy = new Valve ({objectMode: true}).pipe (/* destination for non-classified messages */)
+const mixedSrc =      // ... a Readable source of messages
+const classifiedDst = // ... some Writable for classified ones
+const generalDst =    // ... another Writable for the rest
 
 const sorter = new Fitting ({objectMode: true,
   write (o, _, callback) {
-    (o.isClassified ? classifiedProxy : generalProxy).write (o)
+    (o.isClassified ? classifiedDst : generalDst).write (o)
     callback ()
   }
 })
-.addBranch (classifiedProxy)
-.addBranch (generalProxy)
+.addBranch (classifiedDst)
+.addBranch (generalDst)
 
-mixedSource.pipe (sorter)
+mixedSrc.pipe (sorter)
 ```
 
-What `Fitting` + `Valve` do that standard `Writable` + `PassThrough` don't is controlling the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams).
+What `Fitting` does that standard `Writable` doesn't is controlling the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams).
 
-Each time `classifiedProxy.write` or `generalProxy.write` returns `false`, the `mixedSource` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams accessible via arbitrary `write ()` calls.
+Each time `classifiedDst.write` or `generalDst.write` returns `false`, the `mixedSrc` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams accessible via arbitrary `write ()` calls.
