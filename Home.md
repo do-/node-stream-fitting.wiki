@@ -1,7 +1,9 @@
+# Description
 `stream-fitting` is an [npm](https://www.npmjs.com/package/npm) module for building branched stream pipelines: connecting one source to many destinations, while keeping the memory footprint limited.
 
 It features the `Fitting` class extending the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method for registering other `Writable`s as output destinations.
 
+# Synopsis
 In the following example, a `Fitting` is built to sort mixed incoming data by two outgoing streams: one for classified messages, another for the rest.
 
 ```js
@@ -24,8 +26,12 @@ const sorter = new Fitting ({objectMode: true,
 mixedIn.pipe (sorter)
 ```
 
+# Rationale
 What `Fitting` does on top of `Writable` is controlling the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams).
 
-Each time `classifiedOut.write()` or `generalOut.write()` returns `false`, the `mixedIn` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams accessible via arbitrary `write ()` calls.
+Each time `classifiedOut.write()` or `generalOut.write()` returns `false`, the `mixedIn` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. 
 
-This is achieved by calling `.weld (branch)` which replaces the original [branch.write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with a wrapper and sets some event handlers.
+This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams accessible via arbitrary `write ()` calls.
+
+# Details
+Executing `.weld (branch)` replaces the original [branch.write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with a wrapper and installs some event handlers.
