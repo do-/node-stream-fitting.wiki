@@ -36,4 +36,7 @@ This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.
 # Details
 Executing `.weld (branch)` replaces the original [`branch.write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with a wrapper and installs some event handlers.
 
-The wrapped `branch.write ()` maintains the additional [`branch [Fitting.CLOG]`] boolean flag.
+The wrapped `branch.write ()` maintains the additional `branch [Fitting.CLOG]` boolean flag:
+* initially `false`;
+* it becomes `true` when the original `.write ()` returns `false` (i. e. an overflow occurs);
+* and is reset to `false` on `'drain'`.
