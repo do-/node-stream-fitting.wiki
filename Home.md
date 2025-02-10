@@ -1,6 +1,6 @@
 `stream-fitting` is an [npm](https://www.npmjs.com/package/npm) module for building branched stream pipelines: connecting one source to many destinations, while keeping the memory footprint limited.
 
-It features the `Fitting` class extending the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `addBranch` method for registering other `Writable`s as output destinations.
+It features the `Fitting` class extending the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method for registering other `Writable`s as output destinations.
 
 In the following example, a `Fitting` is built to sort mixed incoming data by two outgoing streams: one for classified messages, another for the rest.
 
@@ -17,8 +17,8 @@ const sorter = new Fitting ({objectMode: true,
     callback ()
   }
 })
-.addBranch (classifiedDst)
-.addBranch (generalDst)
+.weld (classifiedDst)
+.weld (generalDst)
 
 mixedSrc.pipe (sorter)
 ```
