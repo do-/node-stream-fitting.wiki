@@ -7,20 +7,21 @@ In the following example, a `Fitting` is built to sort mixed incoming data by tw
 ```js
 const {Fitting} = require ('stream-fitting')
 
-const mixedSrc =      // ... a Readable source of messages
-const classifiedDst = // ... some Writable for classified ones
-const generalDst =    // ... another Writable for the rest
+const mixedIn =       // ... a Readable source of messages
+
+const classifiedOut = // ... some Writable for classified ones
+const generalOut =    // ... another Writable for the rest
 
 const sorter = new Fitting ({objectMode: true,
   write (o, _, callback) {
-    (o.isClassified ? classifiedDst : generalDst).write (o)
+    (o.isClassified ? classifiedOut : generalOut).write (o)
     callback ()
   }
 })
-.weld (classifiedDst)
-.weld (generalDst)
+.weld (classifiedOut)
+.weld (generalOut)
 
-mixedSrc.pipe (sorter)
+mixedIn.pipe (sorter)
 ```
 
 What `Fitting` does that standard `Writable` doesn't is controlling the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams).
