@@ -28,4 +28,4 @@ What `Fitting` does on top of `Writable` is controlling the [back pressure](http
 
 Each time `classifiedOut.write()` or `generalOut.write()` returns `false`, the `mixedIn` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams accessible via arbitrary `write ()` calls.
 
-This is achieved by replacing the [.write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with a wrapper. 
+This is achieved by calling `.weld (branch)` which replaces the original [branch.write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with a wrapper and sets some event handlers.
