@@ -34,4 +34,6 @@ Each time `classifiedOut.write()` or `generalOut.write()` returns `false`, the `
 This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams accessible via arbitrary `write ()` calls.
 
 # Details
-Executing `.weld (branch)` replaces the original [branch.write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with a wrapper and installs some event handlers.
+Executing `.weld (branch)` replaces the original [`branch.write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with a wrapper and installs some event handlers.
+
+The wrapped `branch.write ()` maintains the additional [`branch [Fitting.CLOG]`] boolean flag.
