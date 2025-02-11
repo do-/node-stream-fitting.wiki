@@ -3,6 +3,8 @@
 
 To do this, you need something acting like a [Transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform), but with the ability to use multiple output destinations instead of a single `push ()` method.
 
+One approach is to implement a [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) which custom `_write ()` writes to two or more different [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams)s.
+
 It features the `Fitting` class extending the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method for registering other `Writable`s as output destinations.
 
 # Synopsis
