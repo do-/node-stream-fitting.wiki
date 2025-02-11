@@ -1,6 +1,8 @@
 # Description
 `stream-fitting` is an [npm](https://www.npmjs.com/package/npm) module for building branched stream pipelines: connecting one source to many destinations, while keeping the memory footprint limited.
 
+To do this, you need something acting like a [Transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform), but with the ability to use multiple output destinations instead of a single `push ()` method.
+
 It features the `Fitting` class extending the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method for registering other `Writable`s as output destinations.
 
 # Synopsis
