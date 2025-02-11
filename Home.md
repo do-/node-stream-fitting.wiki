@@ -2,7 +2,7 @@
 
 # Rationale
 
-Sometimes, you need something acting like a [`Transform`](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform), but with the ability to use multiple output destinations instead of just a single `push ()` method.
+Sometimes, you need something acting like a [`Transform`](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform), but with the ability to put outgoing data into multiple different destinations.
 
 One approach is to implement a [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) which custom `_write ()` writes to two or more different `Writable`s, some of which may happen to be [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) instances in case when the [`Readable`](https://nodejs.org/docs/latest/api/stream.html#readable-streams) interface is required by data receivers.
 
