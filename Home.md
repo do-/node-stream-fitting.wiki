@@ -2,9 +2,13 @@
 
 # Rationale
 
-Sometimes, you need something acting like a [`Transform`](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform), but with the ability to put outgoing data into multiple different destinations.
+Sometimes, you need a [`Transform`](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform) like object with the ability to feed multiple output streams.
 
-One approach is to implement a [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) which custom `_write ()` writes to two or more different `Writable`s, some of which may happen to be [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) instances in case when the [`Readable`](https://nodejs.org/docs/latest/api/stream.html#readable-streams) interface is required by data receivers.
+One approach here is to implement a [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) which custom `_write ()` writes to two or more different `Writable`s, some of which may happen to be [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) instances in case when the [`Readable`](https://nodejs.org/docs/latest/api/stream.html#readable-streams) interface is required by data receivers.
+
+But here comes the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams) problem: to avoid memory leaks, you need to check the [write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) return value and [pause](https://nodejs.org/docs/latest/api/stream.html#readablepause) the incoming stream until the [`'drain'`](https://nodejs.org/docs/latest/api/stream.html#event-drain) event lets [resume](https://nodejs.org/docs/latest/api/stream.html#readableresume) it back.
+
+With standard [pipelines](https://nodejs.org/docs/latest/api/stream.html#streampipelinesource-transforms-destination-options), this is done automatically, but, alas, they are one dimensional, without any branching.
 
 It features the `Fitting` class extending the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method for registering other `Writable`s as output destinations.
 
@@ -30,8 +34,6 @@ const sorter = new Fitting ({objectMode: true,
 
 mixedIn.pipe (sorter)
 ```
-
-What `Fitting` does on top of `Writable` is controlling the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams).
 
 Each time `classifiedOut.write()` or `generalOut.write()` returns `false`, the `mixedIn` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. 
 
