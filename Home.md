@@ -6,11 +6,9 @@ Sometimes, you need a [`Transform`](https://nodejs.org/docs/latest/api/stream.ht
 
 One approach here is to implement a [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) which custom `_write ()` writes to two or more different `Writable`s, some of which may happen to be [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) instances in case when the [`Readable`](https://nodejs.org/docs/latest/api/stream.html#readable-streams) interface is required by data receivers.
 
-But here comes the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams) problem: to avoid memory leaks, you need to check the [write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) return value and [pause](https://nodejs.org/docs/latest/api/stream.html#readablepause) the incoming stream until the [`'drain'`](https://nodejs.org/docs/latest/api/stream.html#event-drain) event lets [resume](https://nodejs.org/docs/latest/api/stream.html#readableresume) it back.
+But here comes the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams) problem: to avoid memory leaks, you need to check the [write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) return value and [pause](https://nodejs.org/docs/latest/api/stream.html#readablepause) the incoming stream until the [`'drain'`](https://nodejs.org/docs/latest/api/stream.html#event-drain) event lets [resume](https://nodejs.org/docs/latest/api/stream.html#readableresume) it back. With standard [pipelines](https://nodejs.org/docs/latest/api/stream.html#streampipelinesource-transforms-destination-options), this is done automatically, but, alas, they are one dimensional, without any branching.
 
-With standard [pipelines](https://nodejs.org/docs/latest/api/stream.html#streampipelinesource-transforms-destination-options), this is done automatically, but, alas, they are one dimensional, without any branching.
-
-It features the `Fitting` class extending the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method for registering other `Writable`s as output destinations.
+The `Fitting` class provided by this library address the issue described above. It extends the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method which accepts a `Writable` and registers it as an output destination.
 
 # Synopsis
 In the following example, a `Fitting` is built to sort mixed incoming data by two outgoing streams: one for classified messages, another for the rest.
