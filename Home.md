@@ -1,9 +1,10 @@
-# Description
 `stream-fitting` is an [npm](https://www.npmjs.com/package/npm) module for building branched stream pipelines: connecting one source to many destinations, while keeping the memory footprint limited.
 
-To do this, you need something acting like a [Transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform), but with the ability to use multiple output destinations instead of a single `push ()` method.
+# Rationale
 
-One approach is to implement a [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) which custom `_write ()` writes to two or more different `Writable`s, some of of which may happen to be [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) instances in case when the [`Readable`](https://nodejs.org/docs/latest/api/stream.html#readable-streams) interface is required by data receivers.
+Sometimes, you need something acting like a [Transform](https://nodejs.org/docs/latest/api/stream.html#class-streamtransform), but with the ability to use multiple output destinations instead of just a single `push ()` method.
+
+One approach is to implement a [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) which custom `_write ()` writes to two or more different `Writable`s, some of which may happen to be [`PassThrough`](https://nodejs.org/docs/latest/api/stream.html#class-streampassthrough) instances in case when the [`Readable`](https://nodejs.org/docs/latest/api/stream.html#readable-streams) interface is required by data receivers.
 
 It features the `Fitting` class extending the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method for registering other `Writable`s as output destinations.
 
@@ -30,7 +31,6 @@ const sorter = new Fitting ({objectMode: true,
 mixedIn.pipe (sorter)
 ```
 
-# Rationale
 What `Fitting` does on top of `Writable` is controlling the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams).
 
 Each time `classifiedOut.write()` or `generalOut.write()` returns `false`, the `mixedIn` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. 
