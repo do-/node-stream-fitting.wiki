@@ -4,7 +4,9 @@
 In the following example, a `Fitting` is built to sort mixed incoming data by two outgoing streams: one for classified messages, another for the rest.
 
 ```js
-const {Fitting} = require ('stream-fitting')
+const {Fitting, CLOG, makeReportClogging} = require ('stream-fitting')
+
+// Basic Usage
 
 const mixedIn =       // ... a Readable source of messages
 
@@ -17,10 +19,26 @@ const sorter = new Fitting ({objectMode: true,
     callback ()
   }
 })
-.weld (classifiedOut) // observe for clog/drain, end on close
-.weld (generalOut)    // this one too
+.weld (classifiedOut)  // observe for clog/drain, end on close
+.weld (generalOut)     // this one too
 
 mixedIn.pipe (sorter)
+
+//  Low Level Hacking
+
+const myWritable = // ...some Writable
+
+makeReportClogging (myWritable)
+  .on ('clog',  () => {/* custom pause */})
+  .on ('drain', () => {/* custom resume */})
+
+if (myWritable [CLOG]) {
+  // wait until drained, or even abort processing
+}
+else {
+  myWritable.write (moreData)
+}
+
 ```
 
 # Rationale
