@@ -4,9 +4,9 @@
 In the following example, a `Fitting` is built to sort mixed incoming data by two outgoing streams: one for classified messages, another for the rest.
 
 ```js
-const {Fitting, CLOG, makeReportClogging} = require ('stream-fitting')
+const {Fitting} = require ('stream-fitting')
 
-// Basic Usage
+///// ///// Basic Usage
 
 const mixedIn =       // ... a Readable source of messages
 
@@ -24,7 +24,9 @@ const sorter = new Fitting ({objectMode: true,
 
 mixedIn.pipe (sorter)
 
-//  Low Level Hacking
+///// ///// Lower Level
+
+const {CLOG, makeReportClogging} = require ('stream-fitting')
 
 const myWritable = // ...some Writable
 
