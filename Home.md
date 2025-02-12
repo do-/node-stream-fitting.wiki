@@ -6,7 +6,7 @@ In the following example, a `Fitting` is built to sort mixed incoming data by tw
 ```js
 const {Fitting} = require ('stream-fitting')
 
-///// ///// Basic Usage
+// Basic Usage ================================================
 
 const mixedIn =       // ... a Readable source of messages
 
@@ -24,7 +24,7 @@ const sorter = new Fitting ({objectMode: true,
 
 mixedIn.pipe (sorter)
 
-///// ///// Lower Level
+// Lower Level ===============================================
 
 const {CLOG, makeReportClogging} = require ('stream-fitting')
 
