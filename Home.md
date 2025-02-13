@@ -51,6 +51,10 @@ One approach here is to implement a [`Writable`](https://nodejs.org/docs/latest/
 
 But here comes the [back pressure](https://nodejs.org/en/learn/modules/backpressuring-in-streams) problem: to avoid memory leaks, you need to check the [write ()](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) return value and stop the data processing until the [`'drain'`](https://nodejs.org/docs/latest/api/stream.html#event-drain) event lets you start it over. With standard [pipelines](https://nodejs.org/docs/latest/api/stream.html#streampipelinesource-transforms-destination-options), this is done automatically, but, alas, they are one dimensional, without any branching.
 
+To cope with this issue, the `'stream-fitting'` module lets the developer:
+* extend any existing `Writable` so it emits `'clog'` events in case when `write()` returns `false` (which complements standard `'drain'`);
+* install all necessary handlers to invoke [`pause ()`](https://nodejs.org/docs/latest/api/stream.html#readablepause) / [`resume ()`](https://nodejs.org/docs/latest/api/stream.html#readableresume) automatically.
+
 # Description
 
 The `Fitting` class provided by this library address the issue described above. It extends the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method which accepts a `Writable` and registers it as an output destination.
