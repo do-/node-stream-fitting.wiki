@@ -71,3 +71,20 @@ makeReportClogging (myWritable)
 This event precedes and mirrors the standard [`'drain'`](https://nodejs.org/docs/latest/api/stream.html#event-drain): it's emitted by the overridden (see above) [`write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) just before returning `false`. 
 
 Note that, in any case, the `callcack ()` is invoked prior to `return`, so `'clog'` is emitted after calling `callcack ()`.
+
+### `[CLOGGED]` property
+This property, initially `false`, is set to `true` on `'clog'` and reset back to `false` on `'drain'`.
+
+```js
+const {makeReportClogging, CLOGGED} = require ('stream-fitting')
+const myWritable = // ...some Writable
+
+makeReportClogging (myWritable)
+
+if (myWritable [CLOGGED]) {
+  // wait until drained, or even abort processing
+}
+else {
+  myWritable.write (moreData)
+}
+```
