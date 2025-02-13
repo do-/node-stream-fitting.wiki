@@ -67,4 +67,7 @@ makeReportClogging (myWritable)
   .on ('clog',  /* custom pause  */)
   .on ('drain', /* custom resume */)
 ```
-### `'clog'`
+### `'clog'` event
+This event precedes and mirrors the standard [`'drain'`](https://nodejs.org/docs/latest/api/stream.html#event-drain): it's emitted by the overridden (see above) [`write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) just before returning `false`. 
+
+Note that, in any case, the `callcack ()` is invoked prior to `return`, so `'clog'` is emitted after calling `callcack ()`.
