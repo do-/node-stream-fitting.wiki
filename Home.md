@@ -56,6 +56,10 @@ To cope with this issue, the `'stream-fitting'` module lets the developer:
 * install all necessary handlers to invoke [`pause ()`](https://nodejs.org/docs/latest/api/stream.html#readablepause) / [`resume ()`](https://nodejs.org/docs/latest/api/stream.html#readableresume) automatically.
 
 # API
+tl;dr jump to the [`Fitting`](#Fitting) class description.
+
+The text below is organized to describe internals progressively.
+
 ## `makeReportClogging`
 
 This function takes a single [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) argument and returns it with the [`write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method overridden to emit the `'clog'` event and maintain the `[CLODDED]` property (see below)
