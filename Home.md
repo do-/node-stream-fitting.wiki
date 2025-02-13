@@ -92,4 +92,4 @@ else {
 ```
 No other event (`'error'`, `'close'`, `'finish'`, etc.)  is observed, so the `false` value here doesn't guarantee that `write ()` is OK to call.
 
-The switching is done by event handlers, so using methods like [removeAllListeners ()](https://nodejs.org/docs/latest/api/events.html#emitterremovealllistenerseventname) may break the logic here.
+The switching is done by event handlers, so using methods like [`removeAllListeners ()`](https://nodejs.org/docs/latest/api/events.html#emitterremovealllistenerseventname) may break the logic here.
