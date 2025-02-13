@@ -61,7 +61,10 @@ To cope with this issue, the `'stream-fitting'` module lets the developer:
 This function takes a single [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) argument and returns it with the [`write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method overridden to emit the `'clog'` event and maintain the `[CLODDED]` property (see below)
 
 ```js
-const {CLOG, makeReportClogging} = require ('stream-fitting')
+const {makeReportClogging} = require ('stream-fitting')
 const myWritable = // ...some Writable
-makeReportClogging (myWritable)//.on ('error'/*, TODO*/)
+makeReportClogging (myWritable)
+  .on ('clog',  /* custom pause  */)
+  .on ('drain', /* custom resume */)
 ```
+### `'clog'`
