@@ -73,7 +73,9 @@ This event precedes and mirrors the standard [`'drain'`](https://nodejs.org/docs
 Note that, in any case, the `callcack ()` is invoked prior to `return`, so `'clog'` is emitted after calling `callcack ()`.
 
 ### `[CLOGGED]` property
-This property, initially `false`, is set to `true` on `'clog'` and reset back to `false` on `'drain'`.
+This property, initially `false`, is 
+* set to `true` on `'clog'` and 
+* reset back to `false` on `'drain'`.
 
 ```js
 const {makeReportClogging, CLOGGED} = require ('stream-fitting')
