@@ -34,7 +34,7 @@ makeReportClogging (myWritable)
   .on ('clog',  () => {/* custom pause */})
   .on ('drain', () => {/* custom resume */})
 
-if (myWritable [CLOG]) {
+if (myWritable [CLOGGED]) {
   // wait until drained, or even abort processing
 }
 else {
