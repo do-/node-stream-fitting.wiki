@@ -118,4 +118,7 @@ const sorter = new Fitting ({objectMode: true,
 mixedIn.pipe (sorter)
 ```
 ### `weld`
-This method takes a single [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) argument, extends id with `makeReportClogging` (see below), adds to the internal collection of _branches_ and installs necessary event handlers.
+This method takes a single [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) argument, extends id with `makeReportClogging` (see above), adds to the internal collection of _branches_ and installs necessary event handlers.
+
+### `[CLOGGED]` property
+For a `Fitting`, this property is computed as the logical conjunction of all branches' `[CLOGGED]` values.
