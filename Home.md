@@ -56,6 +56,29 @@ To cope with this issue, the `'stream-fitting'` module lets the developer:
 * install all necessary handlers to invoke [`pause ()`](https://nodejs.org/docs/latest/api/stream.html#readablepause) / [`resume ()`](https://nodejs.org/docs/latest/api/stream.html#readableresume) automatically.
 
 # API
+## `Fitting`
+This class extends the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) and is presumed to be used in a similar manner, with `write` and `finish` using other `Writable`s previously registered with the `weld ()` method.
+
+```js
+const {Fitting} = require ('stream-fitting')
+const mixedIn =       // ... a Readable source of messages
+
+const classifiedOut = // ... some Writable for classified ones
+const generalOut =    // ... another Writable for the rest
+
+const sorter = new Fitting ({objectMode: true,
+  write (o, _, callback) {
+    (o.isClassified ? classifiedOut : generalOut).write (o)
+    callback ()
+  }
+})
+.weld (classifiedOut)  // observe for clog/drain, end on close
+.weld (generalOut)     // this one too
+
+mixedIn.pipe (sorter)
+```
+### `weld`
+
 ## `makeReportClogging`
 
 This function takes a single [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) argument and returns it with the [`write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method overridden to emit the `'clog'` event and maintain the `[CLODDED]` property (see below)
