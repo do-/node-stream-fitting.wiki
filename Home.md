@@ -55,18 +55,13 @@ To cope with this issue, the `'stream-fitting'` module lets the developer:
 * extend any existing `Writable` so it emits `'clog'` events in case when `write()` returns `false` (which complements standard `'drain'`);
 * install all necessary handlers to invoke [`pause ()`](https://nodejs.org/docs/latest/api/stream.html#readablepause) / [`resume ()`](https://nodejs.org/docs/latest/api/stream.html#readableresume) automatically.
 
-# Description
+# API
+## `makeReportClogging`
 
-The `Fitting` class provided by this library address the issue described above. It extends the standard [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) with the `weld` method which accepts a `Writable` and registers it as an output destination.
+This function takes a single [`Writable`](https://nodejs.org/docs/latest/api/stream.html#writable-streams) argument and returns it with the [`write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method overridden to emit the `'clog'` event and maintain the `[CLODDED]` property (see below)
 
-Each time `classifiedOut.write()` or `generalOut.write()` returns `false`, the `mixedIn` will be [`pause`](https://nodejs.org/docs/latest/api/stream.html#readablepause)d until both outgoing branches properly [`drain`](https://nodejs.org/docs/latest/api/stream.html#event-drain)ed. 
-
-This works as for standard [.pipe ()](https://nodejs.org/docs/latest/api/stream.html#readablepipedestination-options), but with multiple destination streams accessible via arbitrary `write ()` calls.
-
-# Details
-Executing `.weld (branch)` replaces the original [`branch.write ()`](https://nodejs.org/docs/latest/api/stream.html#writablewritechunk-encoding-callback) method with a wrapper and installs some event handlers.
-
-The wrapped `branch.write ()` maintains the additional `branch [Fitting.CLOG]` boolean flag:
-* initially `false`;
-* it becomes `true` when the original `.write ()` returns `false` (i. e. an overflow occurs);
-* and is reset to `false` on `'drain'`.
+```js
+const {CLOG, makeReportClogging} = require ('stream-fitting')
+const myWritable = // ...some Writable
+makeReportClogging (myWritable)//.on ('error'/*, TODO*/)
+```
